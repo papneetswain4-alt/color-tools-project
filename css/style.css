@@ -1,0 +1,294 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+    background: linear-gradient(135deg, #1A0633, #2A0B4D);
+    color: #F5F5F5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+    display: flex;
+    flex: 1;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 240px;
+    background: #3A0353;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar h2 {
+    color: #F59E51;
+    margin-bottom: 25px;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.sidebar li:hover {
+    background: #804A8A;
+    transform: translateX(5px);
+}
+
+.sidebar li.active {
+    background: #F59E51;
+    color: #1A0633;
+    font-weight: 600;
+}
+
+/* ================= MAIN ================= */
+.main {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+/* ================= HEADER ================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    background: #F59E51;
+    color: #1A0633;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: #F8D299;
+    transform: scale(1.05);
+}
+
+/* ================= CARDS ================= */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #3A0353;
+    padding: 20px;
+    border-radius: 15px;
+    flex: 1 1 250px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #F59E51;
+    font-weight: 600;
+}
+
+/* ================= TABLE ================= */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.table th, .table td {
+    padding: 12px;
+    text-align: left;
+}
+
+.table th {
+    background: #804A8A;
+}
+
+.table tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+}
+
+.table tr:hover {
+    background: rgba(245,158,81,0.2);
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* ================= COLOR TOOL ================= */
+.color-tool {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.color-left,
+.color-right {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* SMALL PREVIEW */
+#color-preview {
+    width: 100%;
+    height: 100px;
+    margin: 15px 0;
+    border-radius: 12px;
+    background: #000;
+    transition: background 0.35s ease;
+}
+
+/* BIG PREVIEW */
+.big-preview {
+    margin-top: 15px;
+    height: 260px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+    background: #000;
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    transition: background 0.35s ease;
+}
+
+/* HARMONY DROPDOWN */
+#harmony {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* ================= HARMONY COLORS ================= */
+.harmony-colors {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.harmony-box {
+    flex: 1;
+    min-width: 120px;
+    height: 75px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeInUp 0.4s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.harmony-box:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeInUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ================= IMAGE PICKER ================= */
+#imageCanvas {
+    width: 100%;
+    max-height: 350px;
+    margin-top: 15px;
+    border-radius: 12px;
+    background: #111;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+#imageCanvas:hover {
+    transform: scale(1.01);
+}
+
+#imageUpload {
+    margin-top: 10px;
+}
+
+#imageColors {
+    margin-top: 18px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+}
